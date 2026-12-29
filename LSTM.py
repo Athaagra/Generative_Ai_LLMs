@@ -30,7 +30,7 @@ y
 numcl = len(y)
 tokenizer.word_index
 from tensorflow.keras.utils import to_categorical
-to_categorical(y, num_classes=len(y))
+yn = to_categorical(y, num_classes=len(y))
 y.shape
 X.shape
 from tensorflow.keras.models import Sequential
@@ -42,7 +42,10 @@ model.add(LSTM(150))
 model.add(Dense(len(y),activation='softmax'))
 model.compile(loss='categorical_crossentropy',optimizer='adam',metrics=['accuracy'])
 model.summary()
-
+print(X.shape)
+print(yn.shape)
+print(numcl)
+model.fit(X,yn,epochs=100)
 
 text2 = "Contrary"
 #tokenization
